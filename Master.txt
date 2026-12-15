@@ -1,0 +1,354 @@
+SOFTWARE ENGINEERING LAB  |  MC503  |  10 PRACTICALS
+Ctrl+F for P01 to P10. Each | separates table columns.
+Indented rows are examples. Record your own actual results after running.
+
+P01  AGILE REQUIREMENTS ENGINEERING — AZURE BOARDS
+-------------------------------------------------
+1. Summarise the Hospital Information System in 2 lines. List all 5 roles.
+   Role | Functions
+   Receptionist | Register patients, book visits, check patients in
+   Other roles — Patient, Doctor, Nurse, Admin.
+
+2. Group requirements into 4 epics. Keep the same story IDs throughout.
+   Epic ID | Epic | Goal | Related stories
+   E1 | Patient Services | Access hospital services | US1–US3
+   E2 Clinical Care US4–8, E3 Administration US11–12, E4 Registration US9–10.
+
+3. Write 12 stories. Read each row as "As a ..., I want ..., so that ...".
+   Story ID | As a | I want to | So that I can
+   US10 | Receptionist | Book or reschedule a visit | Arrange a suitable time
+
+4. Give each story measurable success and failure conditions.
+   Epic | Story ID | Acceptance criteria
+   E4 | US10 | Save a free slot and show confirmation. Reject occupied slots.
+
+5. Create the epics and stories in Azure Boards using the Agile process.
+   Fill title, description and criteria. Link through Features where used.
+   Order the backlog by priority and dependencies. Assign iterations.
+   Story ID | User | Task | Goal | Priority | Sprint | State
+   US10 | Receptionist | Book visit | Reserve slot | High | 1 | New
+
+6. Make 7 CRC cards for the 5 roles plus Appointment and Medical Record.
+   Class | Responsibilities | Collaborators
+   Appointment | Store time, doctor and status | Patient, Doctor, Receptionist
+
+7. Write 7 functional tests covering valid/invalid login, registration,
+   booking, record access, vital signs and admin permissions.
+   Test ID | Feature | Action | Expected result
+   TC04 | Booking | Select a free slot and save | Appointment confirmed
+SHOW  Ordered 12-story backlog, one expanded story, CRC cards and tests.
+
+
+P02  AGILE ESTIMATION AND SPRINT PLANNING — PLANNING POKER
+----------------------------------------------------------
+1. Write the Campus Canteen Pre-Order epic and 3 stories.
+   ID | User story | Acceptance criteria
+   US1 | Staff want live orders to prepare food on time | Auto-update and notify when ready
+   US2 Online payment — success, failure, refund. US3 College login — valid/invalid IDs.
+
+2. Assign roles. Use Fibonacci cards 0, 1, 2, 3, 5, 8, 13, 21 and ?.
+   Member | Role | Duty
+   Archit | Scrum Master | Run voting and discussion
+   Saksham owns requirements. Rachit and Harshad estimate. All 4 vote in this demo.
+
+3. Read one story, clarify scope, vote privately, then reveal together.
+   Ask highest and lowest voters why. Clarify any ? and vote again.
+   Record each round in the order below. Save one agreed score per story.
+   Round | Story | Archit | Saksham | Rachit | Harshad | Score shown
+   1  | Live orders | 5 | 3 | 3 | 3  | 5
+   2A | Payment     | 8 | 5 | 3 | 13 | 8
+   2B | Payment     | 8 | 8 | 8 | 8  | 8
+   3A | Login       | 5 | 3 | ? | 5  | 5
+   3B | Login       | 5 | 5 | 5 | 5  | 5
+
+4. Order the sprint backlog and add FINAL scores only.
+   Priority | Story | Points | Planning status
+   1 | College login | 5 | Proposed
+   Then payment 8 and live orders 5. Confirm the saved live-order score.
+   Assuming 20 points available, 5 + 8 + 5 = 18. Remaining = 2.
+SHOW  Hidden votes, reveal, re-votes, saved scores and sprint backlog.
+
+
+P03  EXTREME PROGRAMMING — PAIR PROGRAMMING AND SONARQUBE
+-----------------------------------------------------------
+1. Define records, valid inputs and results. Write the C++ canteen program
+   using separate input, validation, calculation and display functions.
+   Store multiple orders. Show each bill/status and an overall summary.
+   Bill = quantity × price. Discount 10% at 500+, 5% at 300–499.99, else 0.
+
+2. Driver codes, Navigator reviews. Swap every 20–25 minutes.
+   Time | Driver | Navigator | Work done by each
+   10:00–10:20 | Archit | Rachit | Wrote order input / checked invalid quantities
+
+3. Compile and run 5+ tests. Repeat the SAME table after refactoring.
+   ID | Input | Expected | Actual | Pass/Fail
+   TC01 | 2 × Rs 250 | Rs 450 after 10% off | Rs 450 | Pass
+   Cover 1 normal, 2 invalid (negative quantity, text price), 2 boundaries (300, 500).
+
+4. Review logic, validation, names, duplication and long functions.
+   Issue | Found by | Description | Action taken
+   Validation | Navigator | Zero quantity accepted | Require quantity > 0
+
+5. Run the lab’s C++ SonarQube scan on src with your project key.
+   Save the report. Record bugs, code smells, vulnerabilities and duplication.
+   Compare manual and tool findings in one table.
+   Issue | Identified by | Description | Action taken
+   Magic numbers | SonarQube | Discount limits repeated | Use named constants
+
+6. Fix confirmed issues. Recompile, repeat tests and scan. Compare counts.
+   Finding | Fix applied | Regression tests
+   Repeated billing | Reuse calculateBill() | TC01 and both threshold tests
+SHOW  Code, role log, both test runs, review, scans, comparison and fix log.
+      Each partner writes 100–150 words on one partner catch and one tool catch.
+
+
+P04  SOFTWARE RISK ASSESSMENT AND RMMM — PLAYLEARN
+--------------------------------------------------
+1. Note the current issue (app rejected), 6-day deadline and Rs 15 lakh
+   campaign. List 7 possible future risks in the exposure worksheet.
+   ID | Risk | Category | Probability | Impact (1–5) | Exposure | Rank | Action
+   R1 | Repeat rejection | Technical | 80% | 5 | 4.00 | 1 | Plan in detail
+
+2. Enter percentages as 80%, etc. Exposure = probability × impact.
+   If columns are A–H, use F2 =D2*E2 and G2 =RANK.EQ(F2,$F$2:$F$8,0)
+   H2 =IF(G2<=5,"Plan in detail","Just watch")  Fill down to row 8.
+   R2 Privacy requirement missed  60% × 5 = 3.00
+   R3 Store review delay          70% × 4 = 2.80
+   R4 Campaign starts early       50% × 5 = 2.50
+   R5 Data exposure               35% × 5 = 1.75
+   R6 Login/profile bugs          40% × 3 = 1.20
+   R7 Missed fix or test          30% × 2 = 0.60
+   Colour exposure red >= 1.50, yellow 0.80 to below 1.50, green < 0.80.
+
+3. Sort highest first. Make detailed RMMM plans for the first 5.
+   Rank | ID | Risk | Exposure | Mitigation | Monitoring | Management
+   1 | R1 | Rejection | 4.00 | Review disclosures | Check daily | Fix and resubmit
+   Mitigation prevents, monitoring tracks warning signs, management reacts.
+
+4. Answer the worksheet questions. R1 leads because 0.80 × 5 = 4.
+   Change R7 to 80%. Exposure = 1.60, rank 6 of 7, below R5 at 1.75.
+   It is red, so act now. It remains outside the top 5 detailed plans.
+   Add your own risk separately, e.g. app crash 40% × 4 = 1.60.
+SHOW  Colour-coded ranked sheet, top 5 plans and three answers.
+
+
+P05  BEHAVIOURAL UML — USE CASE, ACTIVITY AND SEQUENCE
+-------------------------------------------------------
+1. Define Hospital Appointment Management System (HAMS) scope and goals.
+   Include booking, cancellation, check-in, prescriptions and SMS. Exclude billing.
+   Actor | Type | Responsibility
+   Patient | Primary | Book and cancel visits
+   Add Receptionist, Doctor, Admin and external SMS Service.
+
+2. Prepare the case study tables before drawing.
+   FR ID | Functional requirement
+   FR1 | Patient can book an available appointment
+   Rule ID | Business rule
+   BR1 | Only one active booking per doctor per slot
+   Also one visit per patient/doctor/day, cancellation at least 2 hours
+   ahead, unique appointment ID, assigned doctor prescribes after check-in.
+   Non-functional type | Requirement
+   Performance | Pages load within 3 seconds
+   Class | Attributes | Operations
+   Patient | age, phone | register(), bookAppointment(), cancelAppointment()
+
+3. Draw USE CASE. Actors outside HAMS, action ovals inside. Join each actor
+   to its actions. Patient registers/books/cancels, Receptionist books/checks
+   in, Doctor views/prescribes, Admin manages users/schedules. Link logins.
+   Book ..> Check availability and Send confirmation with <<include>>.
+   Login error ..> Login with <<extend>>. Connect confirmation to SMS Service.
+
+4. Draw ACTIVITY with Patient, System, Receptionist and Doctor swimlanes.
+   Start > login > select doctor/date/time > diamond "Slot available?"
+   No  > show unavailable > end. Yes > save Booked > send SMS.
+   Diamond "Patient arrives?" No > Missed > end.
+   Yes > check in > consult > prescribe > mark Completed > end.
+
+5. Draw SEQUENCE with vertical lifelines. Time runs down the page.
+   Patient > UI > Controller > Schedule to check availability.
+   Use an alt frame. Busy > return error through UI.
+   Free > reserve slot > create Appointment > return ID > Notification
+   sends via SMS Service to Patient > UI displays confirmation.
+   Use solid arrows for calls and dashed arrows for returns.
+SHOW  Case tables and 3 labelled diagrams. Check both booking branches.
+
+
+P06  STRUCTURAL UML AND SOFTWARE ARCHITECTURE — HAMS
+----------------------------------------------------
+1. Reuse P05. Draw CLASS boxes with name, attributes and operations.
+   Class | Private attributes | Public methods
+   Appointment | -id, -date, -time, -status | +book(), +cancel()
+   Use hollow triangles pointing from Patient, Doctor, Receptionist and
+   Admin to User. Add Appointment, Schedule, Prescription and Notification.
+
+2. Add multiplicities. Read each line from left to right.
+   Patient 1 — 0..* Appointment       Doctor 1 — 0..* Appointment
+   Receptionist 0..1 — 0..* Appointment
+   Doctor 1 — 0..* Schedule          Admin 1 — 0..* Schedule
+   Schedule 1 — 0..1 Appointment     Appointment 1 — 1..* Notification
+   Appointment 1 — 0..1 Prescription (filled diamond at Appointment).
+
+3. Choose three-tier architecture. Explain that separate UI, business
+   rules and storage let each part change independently.
+   Layer | Contents | Responsibility
+   Presentation | Patient and staff screens | Collect and display data
+   Application | Auth, booking, schedule, prescription, alerts | Apply rules
+   Data | Hospital database | Store and retrieve records
+
+4. Draw COMPONENT diagram using the layers. Connect both UIs to auth and
+   booking. Staff UI also uses schedule and prescription. Booking uses
+   schedule and alerts. Alerts call external SMS. Services access the DB.
+
+5. Draw DEPLOYMENT diagram. Put browsers on patient and staff devices,
+   the app on an application server and the database on a database server.
+   Label browser–app HTTPS, app–database JDBC/SQL, app–SMS API HTTPS.
+SHOW  Class, component and deployment diagrams plus architecture justification.
+
+
+P07  BASIC DESIGN PATTERNS — MEMENTO AND REFACTORING
+-----------------------------------------------------
+1. State the problem. A C++ drawing app must undo the latest shape.
+   Explain refactoring with one example, e.g. extract repeated save logic
+   into a function and check that the displayed drawing stays identical.
+
+2. Map the pattern to 3 classes before coding.
+   Pattern role | Class | Responsibility
+   Originator | DrawingCanvas | Add/view shapes, create and restore snapshots
+   Memento | DrawingCanvasMemento | Keep a private copy of the shapes
+   Caretaker | History | Save snapshots and undo the last change
+
+3. Store shapes in vector<string>. Save the empty canvas ONCE at startup.
+   Menu 1 Circle, 2 Rectangle, 3 Triangle, 4 View, 5 Undo, 6 Exit.
+   After each successful addition, save a COPY using createMemento().
+   View, invalid input and Undo must not create extra snapshots.
+
+4. Undo when history has > 1 state. Pop the current snapshot and restore
+   the new last snapshot. Otherwise display "Nothing to undo!".
+5. Compile, run and check repeated Undo and empty history.
+   Action sequence | Expected canvas | Actual | Status
+   Circle, Rectangle, Undo, View | Circle | Circle | Pass
+   Undo again gives empty canvas. One more Undo must show the message.
+SHOW  Source, menu, before/after drawing and empty-history result.
+
+
+P08  SOFTWARE TESTING AND AUTOMATED UNIT TESTING — PARKSMART
+-------------------------------------------------------------
+1. Implement calculate_fee(), book_parking() and process_request() in Python.
+   Bike/Car/SUV cost Rs 20/50/80 per hour. Accept integer hours 1–24.
+   Rate × hours, then 10% off at 6+ hours, then 20% off for premium,
+   then add Rs 200 for a lost ticket. Confirm only with slot and payment.
+   Example — Car, 6 h, premium, lost = 300 × 0.9 × 0.8 + 200 = Rs 416.
+
+2. Automate fee checks with assertions. Example in a test script after import
+   assert calculate_fee("Car", 6, True, True) == 416
+   Run and record 10 unit checks. Include invalid type, hours and vehicle.
+   ID | Vehicle | Hours | Premium | Lost | Expected | Actual | Status
+   U1 | Car | 6 | Yes | Yes | 416 | 416 | Pass
+
+3. WHITE BOX — draw calculate_fee() as numbered nodes with True/False
+   branches. Split non-integer and non-positive checks as in the PDF.
+   Complexity = edges − nodes + 2 × components = 23 − 17 + 2 = 8.
+   Path | Node sequence | Scenario
+   P1 | 1–2–14–17 | Invalid vehicle
+   Trace 7 more paths for fractional, non-positive, >24, normal, duration
+   discount, premium discount and lost ticket.
+
+4. Run 5 integration checks and 18 complete console scenarios.
+   ID | Modules or scenario | Input | Expected | Actual | Status
+   I1 | Fee + booking | Car 6 h, premium, slot and payment OK | 216 booked | 216 booked | Pass
+   Include no slots, failed payment, bad input and successful booking.
+
+5. BLACK BOX — group equivalent inputs and test values around each limit.
+   EP ID | Class | Representative input | Expected | Actual | Status
+   EP1 | Invalid vehicle | Truck | Reject | Rejected | Pass
+   BVA ID | Hours | Boundary | Expected | Actual | Status
+   B1 | 6 | Discount starts, regular Car | 270 | 270 | Pass
+   Test hours 0,1,2 / 5,6,7 / 23,24,25. Reuse console results for EP/BVA.
+
+6. Summarise outcomes. Keep overlapping checks separate.
+   Technique | Passed | Failed
+   Unit | 10 | 0
+   PDF targets — Unit 10, Integration 5, System 18, EP 7, BVA 9.
+SHOW  Code, automated results, control flow graph, 8 paths and test tables.
+
+
+P09  CI/CD TOOL COMPARISON AND GITHUB ACTIONS — ARCADE NOVA
+-------------------------------------------------------------
+1. Compare integration, configuration, runners, automation and typical use.
+   Parameter | GitHub Actions | Jenkins | GitLab CI/CD
+   Configuration | .github/workflows/ci.yml | Jenkinsfile | .gitlab-ci.yml
+   Choose GitHub Actions because the repository is hosted on GitHub.
+
+2. Verify package.json scripts. Run npm install, npm run dev and check the
+   site. Run npm run lint, npm test and npm run build. Resolve local errors.
+   Commit source, tests, scripts, package.json and package-lock.json.
+   Exclude node_modules. Push the main branch to the project repository.
+
+3. Create .github/workflows/ci.yml. Trigger on pushes and PRs to main.
+   Each job uses ubuntu-latest, actions/checkout@v4, actions/setup-node@v4
+   with node-version 22, then npm ci. Define these jobs and dependencies.
+   Job | needs | Command
+   lint | none | npm run lint
+   test | lint | npm test
+   build | test | npm run build
+
+4. Commit workflow. Capture green run. In this lab repo only, introduce
+   var demoError = 5; at the top of tests/games.test.mjs. The lab lint
+   rule rejects var. Commit, inspect failed log and note file/line.
+   Remove the line, commit the fix and verify the NEW run.
+
+5. Record three runs. Explain why dependent jobs were skipped.
+   Run | Lint | Test | Build | Overall
+   Initial | Pass | Pass | Pass | Success
+   Error | Fail | Skipped | Skipped | Failure
+   Fixed | Pass | Pass | Pass | Success
+SHOW  Comparison, YAML, job graph, error log and recovery. This lab runs CI only.
+
+
+P10  CONVENTIONAL VS AI-ASSISTED SOFTWARE ENGINEERING
+-----------------------------------------------------
+1. Write a manual Python solution first. Time it. Use exactly 5 marks,
+   each 0–100. Total = sum, percentage = total / 5. Grade from highest down.
+   >=90 A+, >=80 A, >=70 B, >=60 C, >=50 D, else F. Grade before rounding.
+   Ask AI for functional/non-functional requirements, inputs, outputs,
+   validation, assumptions and ambiguities. Check against the question.
+   Requirement | AI interpretation | Gap | Decision
+   Marks | Integers only | Decimal policy unclear | State chosen rule
+
+2. Compare prompt A "Write a program for student grades" with prompt B
+   specifying Python, 5 marks, ranges, thresholds, validation, functions
+   and boundary tests. Save both responses.
+   Criterion | Basic prompt | Structured prompt | Observation
+   Validation | Unspecified | 0–100 required | Test -1 and 101
+
+3. Save original AI code, run it and verify by hand before editing.
+   Input | Expected total, %, grade | Actual | Verdict
+   90,90,90,90,90 | 450, 90%, A+ | 450, 90%, A+ | Pass
+
+4. Introduce one defect in a copy. Ask AI to diagnose it. Verify the cause,
+   apply the fix and repeat the failing input.
+   Defect | Failing input | AI diagnosis | Fix | Retest
+   >90 instead of >=90 | Five 90s | Equality missed | Use >=90 | A+
+
+5. Get AI-generated tests. Run at least 10 on both versions. Add omissions.
+   ID | Type/purpose | Input | Expected | Actual | Status
+   T1 | Lower pass boundary | Five 50s | 250, 50%, D | 250, 50%, D | Pass
+   Include 0, 100, just below/at grade thresholds, mixed marks, -1, 101,
+   text and missing input. Check the expected answers yourself.
+
+6. Ask for refactoring. Compare versions and repeat the same tests.
+   Change | Before | After | Behaviour check
+   Extract grade logic | Inline conditions | get_grade(pct) | Same grades
+
+7. Ask AI to review correctness, validation, readability and maintainability.
+   Finding | Severity | Evidence | Accept/reject | Action
+   Bad text input | High | "abc" crashes conversion | Accept | Catch ValueError
+
+8. Evaluate accuracy, invented assumptions, human checks and most useful task.
+   Activity | AI assistance | Human verification | Usefulness
+   Debugging | Flagged cutoff | Retested 90% | High
+   Metric | Manual | AI-assisted | Conclusion
+   Correctness | 9/10 | 10/10 | Example only — replace with measured results
+   Also compare time including review, readability, effort and limitations.
+SHOW  Prompts, responses, original/final code, defect evidence, tests, review,
+      comparison, discussion answers and acknowledgement of AI use.
